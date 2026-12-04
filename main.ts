@@ -39,11 +39,17 @@ const PRIOR_SCALE = 0.3; // growth prior for 1-day histories, from platform drif
 const PRIOR_CAP = 0.12;
 const DISC_LONG = 1.0; // >= 8 observed days
 const DISC_MID = 0.6; // 4-7 observed days
-const DISC_SHORT = 0.4; // 2-3 observed days
+const DISC_SHORT = 0.3; // 2-3 observed days: two-point slopes are mostly noise,
+// so short histories are discounted harder than in v1 (0.4 -> 0.3). This
+// keeps 2-day launch spikes from flooding the list now that the inclusion
+// threshold is lower (see THRESHOLD).
 const DISC_ONE = 0.3; // 1 observed day
 const SESS_CENTER = 14;
 const SESS_COEF = 0.5;
-const THRESHOLD = 0.7;
+const THRESHOLD = 0.65; // lowered from 0.7 in v1: borderline smooth growers
+// (e.g. practice p06's 6th-ranked game at 0.68) are usually real breakouts
+// and are worth the extra slot; the tighter DISC_SHORT above pays for it
+// by keeping noisy short-history games out at this lower bar.
 const GATE_THRESHOLD = 2.5;
 const D3_GATE = -0.115; // established-game median log growth
 const D1_GATE = 0.1; // platform total growth, last 5 vs first 5 days
